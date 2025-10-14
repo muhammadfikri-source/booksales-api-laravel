@@ -4,11 +4,13 @@
     <title>Daftar Penulis</title>
 </head>
 <body>
-    <h1>Daftar Author</h1>
-    <ul>
-        @foreach ($authors as $item)
-            <li>{{ $item['id'] }} - {{ $item['nama'] }} ({{ $item['negara'] }})</li>
-        @endforeach
+    <h1>Daftar Penulis</h1>
+<ul>
+    @foreach ($authors as $author)
+        <li>{{ $author->name }} ({{ $author->email }}) - Jumlah Buku: {{ $author->books->count() }}</li>
+    @endforeach
+</ul>
+
     </ul>
 </body>
 </html>

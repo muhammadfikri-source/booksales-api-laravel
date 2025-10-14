@@ -6,16 +6,12 @@
     <title>selamat datang</title>
 </head>
 <body>
-    <h1>heloo word</h1>
-    <p>selmat datang di booksales</p>
-
-     @foreach ($books as $item)
-    <ul>
-        <li>Judul: {{ $item['judul'] }}</li>
-        <li>Penerbit: {{ $item['penerbit'] }}</li>
-        <li>Pengarang: {{ $item['pengarang'] }}</li>
-        <li>Harga: Rp {{ number_format($item['harga'], 0, ',', '.') }}</li>
-    </ul>
+    <h1>Daftar Buku</h1>
+<ul>
+    @foreach ($books as $book)
+        <li>{{ $book->title }} - {{ $book->author->name }}</li>
     @endforeach
+</ul>
+
 </body>
 </html>
