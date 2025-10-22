@@ -12,8 +12,6 @@ class CheckRole
 {
     /**
      * Handle an incoming request.
-     *
-     * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
      */
     public function handle(Request $request, Closure $next, ...$roles): Response
     {
@@ -23,7 +21,7 @@ class CheckRole
             if (!in_array($user->role, $roles)) {
                 return response()->json([
                     'success' => false,
-                    'message' => 'Unauthorized'
+                    'message' => 'Unauthorized (role not allowed)',
                 ], 403);
             }
 
@@ -31,7 +29,7 @@ class CheckRole
         } catch (JWTException $e) {
             return response()->json([
                 'success' => false,
-                'message' => 'Token is invalid or expired'
+                'message' => 'Token is invalid or expired',
             ], 401);
         }
     }

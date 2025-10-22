@@ -13,6 +13,7 @@ class DatabaseSeeder extends Seeder
         BookSeeder::class,
         GenreSeeder::class, // ✅ tambahkan ini
         UserSeeder::class,
+        TransactionSeeder::class,
         ]);
     }
 }
